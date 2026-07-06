@@ -155,13 +155,17 @@ void hash_map_add(Hashmap* map, char* key, void* data){
 }
 
 void* hash_map_get(Hashmap *map, char *key) {
-        if(map == NULL || map->entries == NULL || key == NULL) {
+        if(map == NULL || map->entries == NULL || key == NULL || map->count == 0) {
                 return NULL;
         }
 
         uint32_t index = hash((unsigned char*)key, map->size);
         
         Bucket* head = map->entries[index];
+
+        if(head == NULL){
+                return NULL;
+        }
         
         if(strcmp(head->key, key) == 0) {
                 return head->data;
